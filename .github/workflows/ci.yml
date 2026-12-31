@@ -11,7 +11,7 @@ jobs:
           cabal: latest
       - run: ghc-pkg list
       - run: cabal sdist --output-dir artifact
-      - run: cabal configure --enable-documentation --enable-optimization=2 --flags=pedantic --haddock-for-hackage --jobs
+      - run: cabal configure --enable-documentation --enable-optimization=2 --enable-tests --flags=pedantic --haddock-for-hackage --jobs
       - run: cat cabal.project.local
       - run: cp cabal.project.local artifact
       - run: cabal update
@@ -27,6 +27,7 @@ jobs:
       - run: cabal build --only-download
       - run: cabal build --only-dependencies
       - run: cabal build
+      - run: cabal test --test-show-details=direct
       - run: cp dist-newstyle/autoexporter-*-docs.tar.gz artifact
       - run: cp $( cabal list-bin autoexporter ) artifact
       - run: tar --create --file artifact.tar --verbose artifact
