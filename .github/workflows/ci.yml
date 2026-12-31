@@ -39,15 +39,15 @@ jobs:
       matrix:
         include:
           - ghc: 9.12
-            os: macos-14
+            os: macos-latest
           - ghc: '9.10'
-            os: ubuntu-24.04
+            os: ubuntu-latest
           - ghc: 9.12
-            os: ubuntu-24.04
+            os: ubuntu-latest
           - ghc: 9.14
-            os: ubuntu-24.04
+            os: ubuntu-latest
           - ghc: 9.12
-            os: windows-2022
+            os: windows-latest
   cabal:
     name: Cabal
     runs-on: ubuntu-latest
@@ -87,18 +87,18 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
       - run: sh -exc 'for d in *; do cd $d; tar --extract --file artifact.tar --verbose; cd ..; done'
-      - run: cp autoexporter-${{ github.sha }}-ghc-9.12-ubuntu-24.04/artifact/${{ env.PREFIX }}.tar.gz .
+      - run: cp autoexporter-${{ github.sha }}-ghc-9.12-ubuntu-latest/artifact/${{ env.PREFIX }}.tar.gz .
       - run: tar --auto-compress --create --file ../../${{ env.PREFIX }}-darwin-arm64.tar.gz --verbose autoexporter
-        working-directory: autoexporter-${{ github.sha }}-ghc-9.12-macos-14/artifact
+        working-directory: autoexporter-${{ github.sha }}-ghc-9.12-macos-latest/artifact
       - run: tar --auto-compress --create --file ../../${{ env.PREFIX }}-linux-x64.tar.gz --verbose autoexporter
-        working-directory: autoexporter-${{ github.sha }}-ghc-9.12-ubuntu-24.04/artifact
+        working-directory: autoexporter-${{ github.sha }}-ghc-9.12-ubuntu-latest/artifact
       - run: tar --auto-compress --create --file ../../${{ env.PREFIX }}-win32-x64.tar.gz --verbose autoexporter.exe
-        working-directory: autoexporter-${{ github.sha }}-ghc-9.12-windows-2022/artifact
+        working-directory: autoexporter-${{ github.sha }}-ghc-9.12-windows-latest/artifact
       - uses: softprops/action-gh-release@v3
         with:
           files: ${{ env.PREFIX }}*.tar.gz
       - run: cabal upload --publish --username '${{ secrets.HACKAGE_USERNAME }}' --password '${{ secrets.HACKAGE_PASSWORD }}' ${{ env.PREFIX }}.tar.gz
-      - run: cabal --http-transport=plain-http upload --documentation --publish --username '${{ secrets.HACKAGE_USERNAME }}' --password '${{ secrets.HACKAGE_PASSWORD }}' autoexporter-${{ github.sha }}-ghc-9.12-ubuntu-24.04/artifact/${{ env.PREFIX }}-docs.tar.gz
+      - run: cabal --http-transport=plain-http upload --documentation --publish --username '${{ secrets.HACKAGE_USERNAME }}' --password '${{ secrets.HACKAGE_PASSWORD }}' autoexporter-${{ github.sha }}-ghc-9.12-ubuntu-latest/artifact/${{ env.PREFIX }}-docs.tar.gz
 name: CI
 on:
   pull_request:
